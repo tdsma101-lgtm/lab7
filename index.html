@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота №7</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8eef5;
+            text-align: center;
+            padding: 40px;
+        }
+        section {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 12px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Лабораторна робота №7</h1>
+<h2>Динамічне оновлення даних AJAX</h2>
+
+<section>
+    <h2>Випадковий жарт</h2>
+    <p id="joke">Натисніть кнопку</p>
+    <button onclick="loadJoke()">Показати жарт</button>
+</section>
+
+<section>
+    <h2>Анкета студента</h2>
+
+    <form id="anketa">
+        <input name="name" placeholder="Ім'я" required>
+        <input name="surname" placeholder="Прізвище" required>
+        <input name="group" placeholder="Група" required>
+        <button type="submit">Надіслати анкету</button>
+    </form>
+
+    <p id="result"></p>
+</section>
+
+<script>
+function loadJoke() {
+    const xhr = new XMLHttpRequest();
+
+    xhr.open("GET", "jokes.txt", true);
+
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            const jokes = xhr.responseText
+                .split(/\r?\n/)
+                .filter(line => line.trim());
+
+            const random = Math.floor(Math.random() * jokes.length);
+
+            document.getElementById("joke").textContent = jokes[random];
+        }
+    };
+
+    xhr.send();
+}
+
+document.getElementById("anketa").onsubmit = function(event) {
+    event.preventDefault();
+
+    const xhr = new XMLHttpRequest();
+    const data = new FormData(this);
+
+    xhr.open("POST", "form.php", true);
+
+    xhr.onload = function() {
+        document.getElementById("result").textContent =
+            xhr.responseText;
+    };
+
+    xhr.send(data);
+};
+</script>
+
+</body>
+</html>
